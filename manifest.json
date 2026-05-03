@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Moodle Auto Answer",
+  "version": "1.0.0",
+  "description": "Detects Moodle multiple-choice questions and answers them with Claude or ChatGPT.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Moodle Auto Answer"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}

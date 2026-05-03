@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>Moodle Auto Answer</title>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Moodle Auto Answer</h1>
+
+      <section>
+        <label>Provider</label>
+        <div class="provider-toggle">
+          <div class="provider-row">
+            <button id="login-claude" class="login-btn" type="button">Login with Claude</button>
+            <button id="disconnect-claude" class="disconnect-btn" type="button" title="Disconnect">✕</button>
+          </div>
+          <div class="provider-row">
+            <button id="login-openai" class="login-btn" type="button">Login with ChatGPT</button>
+            <button id="disconnect-openai" class="disconnect-btn" type="button" title="Disconnect">✕</button>
+          </div>
+          <div class="provider-row">
+            <button id="login-gemini" class="login-btn" type="button">Login with Gemini (free tier)</button>
+            <button id="disconnect-gemini" class="disconnect-btn" type="button" title="Disconnect">✕</button>
+          </div>
+          <div class="provider-row">
+            <button id="login-openrouter" class="login-btn" type="button">Login with OpenRouter (free models)</button>
+            <button id="disconnect-openrouter" class="disconnect-btn" type="button" title="Disconnect">✕</button>
+          </div>
+          <div class="provider-row">
+            <button id="login-groq" class="login-btn" type="button">Login with Groq (fast & free)</button>
+            <button id="disconnect-groq" class="disconnect-btn" type="button" title="Disconnect">✕</button>
+          </div>
+        </div>
+        <div class="active-provider">
+          Active: <strong id="active-provider">none</strong>
+        </div>
+      </section>
+
+      <section>
+        <label for="claude-model">Claude model</label>
+        <input id="claude-model" type="text" placeholder="claude-opus-4-7" />
+
+        <label for="openai-model">ChatGPT model</label>
+        <input id="openai-model" type="text" placeholder="gpt-4o" />
+
+        <label for="gemini-model">Gemini model</label>
+        <input id="gemini-model" type="text" placeholder="gemini-2.0-flash" />
+
+        <label for="openrouter-model">OpenRouter model</label>
+        <input id="openrouter-model" type="text" placeholder="meta-llama/llama-3.3-70b-instruct:free" />
+
+        <label for="groq-model">Groq model</label>
+        <input id="groq-model" type="text" placeholder="llama-3.3-70b-versatile" />
+      </section>
+
+      <section class="options">
+        <label class="checkbox">
+          <input type="checkbox" id="auto-solve" />
+          Auto-solve detected questions
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="auto-select" />
+          Auto-tick the answer in the form
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="hide-explanation" />
+          Hide topic & reasoning (only show answer)
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="hide-answer" />
+          Hide answer text (rely on green highlight)
+        </label>
+      </section>
+
+      <button id="save" class="primary" type="button">Save</button>
+      <div id="status" class="status"></div>
+    </div>
+
+    <dialog id="key-dialog">
+      <form method="dialog">
+        <h2 id="key-title">Login</h2>
+        <p id="key-help" class="help"></p>
+        <label for="key-input" class="sr-only">API key</label>
+        <input id="key-input" type="password" autocomplete="off" placeholder="API key" />
+        <div class="dialog-actions">
+          <button value="cancel" type="submit">Cancel</button>
+          <button id="key-save" value="default" type="submit" class="primary">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
